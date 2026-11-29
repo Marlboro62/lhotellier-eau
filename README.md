@@ -1,5 +1,15 @@
 # L'Hotellier Eau pour Home Assistant
 
+[![Release](https://img.shields.io/github/v/release/Marlboro62/lhotellier-eau)](https://github.com/Marlboro62/lhotellier-eau/releases)
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz/)
+[![Marketplace Default](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
+[![Licence](https://img.shields.io/github/license/Marlboro62/lhotellier-eau)](LICENSE)
+[![Home Assistant 2026.10+](https://img.shields.io/badge/Home%20Assistant-2026.10%2B-41BDF5.svg)](https://www.home-assistant.io/)
+
+[![CI](https://img.shields.io/github/actions/workflow/status/Marlboro62/lhotellier-eau/hassfest.yaml?branch=main&label=CI)](https://github.com/Marlboro62/lhotellier-eau/actions/workflows/hassfest.yaml)
+[![Validation HACS](https://img.shields.io/github/actions/workflow/status/Marlboro62/lhotellier-eau/hacs.yaml?branch=main&label=HACS)](https://github.com/Marlboro62/lhotellier-eau/actions/workflows/hacs.yaml)
+[![Activité des commits](https://img.shields.io/github/commit-activity/y/Marlboro62/lhotellier-eau)](https://github.com/Marlboro62/lhotellier-eau/commits/main)
+
 Intégration Home Assistant pour l'**espace client L'Hotellier Eau** (`serviceclients.lhotellier-eau.fr`). Elle récupère l'index de votre compteur d'eau, vos relevés et vos factures, et s'utilise dans le **tableau Énergie** (section Eau).
 
 > Intégration non officielle, sans lien avec L'Hotellier. Elle lit les données de votre espace client avec vos identifiants.
