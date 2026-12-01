@@ -89,4 +89,4 @@ Les demandes et les problèmes passent uniquement par les [issues GitHub](https:
 
 ## Licence
 
-MIT
+[MIT](LICENSE) © 2026 Marlboro62
