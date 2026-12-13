@@ -89,4 +89,4 @@ Les demandes et les problèmes passent uniquement par les [issues GitHub](https:
 
 ## Licence
 
-[MIT](LICENSE) © 2026 Marlboro62
+[AGPL-3.0](LICENSE) © 2026 Marlboro62
