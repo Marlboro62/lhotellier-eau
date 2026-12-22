@@ -51,10 +51,9 @@ def _add_card(hass: HomeAssistant) -> None:
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: LhotellierConfigEntry) -> bool:
-    # Session dédiée avec ses propres cookies (le portail utilise JSESSIONID)
+    # Session dédiée avec ses propres cookies (le portail utilise JSESSIONID) ;
+    # Home Assistant la détache lui-même au déchargement : ne pas appeler close()
     session = async_create_clientsession(hass, cookie_jar=aiohttp.CookieJar())
-    # Fermer la session au déchargement (rechargement, suppression)
-    entry.async_on_unload(session.close)
     api = LhotellierApi(
         session,
         entry.data[CONF_USERNAME],
