@@ -14,7 +14,7 @@ from homeassistant.util import dt as dt_util
 
 from .api import LhotellierApi
 from .const import CARD_FILE, CARD_URL, DOMAIN, VERSION
-from .coordinator import LhotellierConfigEntry, LhotellierCoordinator
+from .coordinator import LhotellierConfigEntry, LhotellierCoordinator, cache_store
 
 PLATFORMS = [Platform.SENSOR]
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
@@ -61,11 +61,22 @@ async def async_setup_entry(hass: HomeAssistant, entry: LhotellierConfigEntry) -
         dt_util.get_default_time_zone(),
     )
     coordinator = LhotellierCoordinator(hass, entry, api)
-    await coordinator.async_config_entry_first_refresh()
+    cached = await coordinator.async_load_cache()
+    if not cached:
+        await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    if cached:
+        # Capteurs déjà affichés avec les dernières valeurs : le portail, parfois très lent,
+        # est interrogé en arrière-plan sans retarder le démarrage
+        entry.async_create_background_task(hass, coordinator.async_refresh(), f"{DOMAIN} première lecture")
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: LhotellierConfigEntry) -> bool:
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: LhotellierConfigEntry) -> None:
+    """Efface les données gardées sur disque avec l'abonnement."""
+    await cache_store(hass, entry.entry_id).async_remove()

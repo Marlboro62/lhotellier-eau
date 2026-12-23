@@ -27,6 +27,8 @@ Intégration Home Assistant pour l'**espace client L'Hotellier Eau** (`servicecl
 
 Les données sont mises à jour toutes les 12 heures. Les relevés de compteur sont peu fréquents : l'index ne change qu'à chaque nouveau relevé.
 
+Si le portail est en panne, les capteurs gardent les **dernières valeurs connues**, même après un redémarrage de Home Assistant, et une nouvelle lecture est tentée toutes les heures. L'attribut `derniere_mise_a_jour` indique la date de la dernière lecture réussie.
+
 ## Carte
 
 L'intégration fournit sa carte, dans le même style que les cartes Enedis Linky New et Gazpar. Elle est chargée automatiquement : aucune ressource à ajouter.

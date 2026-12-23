@@ -137,15 +137,22 @@ class LhotellierSensor(CoordinatorEntity[LhotellierCoordinator], SensorEntity):
         )
 
     @property
+    def available(self) -> bool:
+        """Les dernières valeurs connues restent affichées quand le portail est en panne."""
+        return self.coordinator.data is not None
+
+    @property
     def native_value(self) -> Any:
         return self.entity_description.value_fn(self.coordinator.data)
 
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
-        attrs = self.entity_description.attr_fn(self.coordinator.data)
+        attrs = dict(self.entity_description.attr_fn(self.coordinator.data) or {})
+        if self.coordinator.last_success:
+            attrs["derniere_mise_a_jour"] = self.coordinator.last_success.isoformat()
         key = self.entity_description.key
         if key in ("index", "derniere_facture"):
             # Statistique longue durée avec tout l'historique (tableau Énergie, cartes)
             consumption_id, cost_id = statistic_ids(str(self.coordinator.config_entry.unique_id))
-            attrs = {**(attrs or {}), "statistique": consumption_id if key == "index" else cost_id}
+            attrs["statistique"] = consumption_id if key == "index" else cost_id
         return attrs
