@@ -12,6 +12,8 @@ import aiohttp
 from .const import BASE_URL
 
 _TIMEOUT = aiohttp.ClientTimeout(total=30)
+# L'ouverture du compte peut être très lente côté portail
+_LOGIN_TIMEOUT = aiohttp.ClientTimeout(total=120)
 
 
 class LhotellierApiError(Exception):
@@ -164,7 +166,9 @@ class LhotellierApi:
             async with self._session.get(BASE_URL + path, timeout=_TIMEOUT) as resp:
                 resp.raise_for_status()
                 return await resp.text(encoding="utf-8", errors="replace")
-        except (aiohttp.ClientError, TimeoutError) as err:
+        except TimeoutError as err:
+            raise LhotellierApiError(f"Le portail n'a pas répondu à temps sur {path}") from err
+        except aiohttp.ClientError as err:
             raise LhotellierApiError(f"Erreur sur {path} : {err}") from err
 
     async def _json(self, path: str):
@@ -185,9 +189,11 @@ class LhotellierApi:
         action = html.unescape(m.group(1)) if m else "encryptionCheck.external"
         form = {"j_username": self._username, "password": "", "j_password": self._password}
         try:
-            async with self._session.post(BASE_URL + action, data=form, timeout=_TIMEOUT) as resp:
+            async with self._session.post(BASE_URL + action, data=form, timeout=_LOGIN_TIMEOUT) as resp:
                 await resp.read()
-        except (aiohttp.ClientError, TimeoutError) as err:
+        except TimeoutError as err:
+            raise LhotellierApiError("Le portail n'a pas répondu à temps à la connexion") from err
+        except aiohttp.ClientError as err:
             raise LhotellierApiError(f"Connexion impossible : {err}") from err
         if 'name="loginForm"' in await self._text("showDisplayBills.action"):
             raise LhotellierAuthError("Identifiant ou mot de passe incorrect")
