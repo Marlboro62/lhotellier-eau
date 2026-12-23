@@ -9,7 +9,7 @@
  * bill_entity: sensor.compteur_d_eau_derniere_facture    (trouvé seul si absent)
  */
 
-const CARD_VERSION = "1.2.0";
+const CARD_VERSION = "1.2.1";
 
 /* ---------------------------------------------------------------- données */
 

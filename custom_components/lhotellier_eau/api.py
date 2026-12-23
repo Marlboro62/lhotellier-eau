@@ -11,9 +11,9 @@ import aiohttp
 
 from .const import BASE_URL
 
-_TIMEOUT = aiohttp.ClientTimeout(total=30)
-# L'ouverture du compte peut être très lente côté portail
-_LOGIN_TIMEOUT = aiohttp.ClientTimeout(total=120)
+# Le portail peut être très lent, à la connexion comme sur les pages du compte
+_TIMEOUT = aiohttp.ClientTimeout(total=120)
+_LOGOUT_TIMEOUT = aiohttp.ClientTimeout(total=30)
 
 
 class LhotellierApiError(Exception):
@@ -161,9 +161,9 @@ class LhotellierApi:
         self._password = password
         self._tz = tz
 
-    async def _text(self, path: str) -> str:
+    async def _text(self, path: str, timeout: aiohttp.ClientTimeout | None = None) -> str:
         try:
-            async with self._session.get(BASE_URL + path, timeout=_TIMEOUT) as resp:
+            async with self._session.get(BASE_URL + path, timeout=timeout or _TIMEOUT) as resp:
                 resp.raise_for_status()
                 return await resp.text(encoding="utf-8", errors="replace")
         except TimeoutError as err:
@@ -189,7 +189,7 @@ class LhotellierApi:
         action = html.unescape(m.group(1)) if m else "encryptionCheck.external"
         form = {"j_username": self._username, "password": "", "j_password": self._password}
         try:
-            async with self._session.post(BASE_URL + action, data=form, timeout=_LOGIN_TIMEOUT) as resp:
+            async with self._session.post(BASE_URL + action, data=form, timeout=_TIMEOUT) as resp:
                 await resp.read()
         except TimeoutError as err:
             raise LhotellierApiError("Le portail n'a pas répondu à temps à la connexion") from err
@@ -200,7 +200,7 @@ class LhotellierApi:
 
     async def logout(self) -> None:
         try:
-            await self._text("logout.external")
+            await self._text("logout.external", _LOGOUT_TIMEOUT)
         except LhotellierApiError:
             pass
 
