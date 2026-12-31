@@ -1,13 +1,12 @@
 # L'Hotellier Eau pour Home Assistant
 
 [![Release](https://img.shields.io/github/v/release/Marlboro62/lhotellier-eau)](https://github.com/Marlboro62/lhotellier-eau/releases)
-[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz/)
 [![Marketplace Default](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![Licence](https://img.shields.io/github/license/Marlboro62/lhotellier-eau)](LICENSE)
 [![Home Assistant 2026.10+](https://img.shields.io/badge/Home%20Assistant-2026.10%2B-41BDF5.svg)](https://www.home-assistant.io/)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Marlboro62/lhotellier-eau/hassfest.yaml?branch=main&label=CI)](https://github.com/Marlboro62/lhotellier-eau/actions/workflows/hassfest.yaml)
-[![Validation HACS](https://img.shields.io/github/actions/workflow/status/Marlboro62/lhotellier-eau/hacs.yaml?branch=main&label=HACS)](https://github.com/Marlboro62/lhotellier-eau/actions/workflows/hacs.yaml)
+[![Validation Marketplace](https://img.shields.io/github/actions/workflow/status/Marlboro62/lhotellier-eau/hacs.yaml?branch=main&label=Marketplace)](https://github.com/Marlboro62/lhotellier-eau/actions/workflows/hacs.yaml)
 [![Activité des commits](https://img.shields.io/github/commit-activity/y/Marlboro62/lhotellier-eau)](https://github.com/Marlboro62/lhotellier-eau/commits/main)
 
 Intégration Home Assistant pour l'**espace client L'Hotellier Eau** (`serviceclients.lhotellier-eau.fr`). Elle récupère l'index de votre compteur d'eau, vos relevés et vos factures, et s'utilise dans le **tableau Énergie** (section Eau).
@@ -59,14 +58,12 @@ Les capteurs sont trouvés seuls. Options (toutes dans l'éditeur visuel) :
 
 ## Installation
 
-L'intégration fait partie du catalogue par défaut de HACS : aucun dépôt à ajouter.
+L'intégration fait partie du catalogue par défaut du Marketplace : aucun dépôt à ajouter.
 
 [![Ouvrir dans Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Marlboro62&repository=lhotellier-eau&category=integration)
 
-1. Ouvrez **Paramètres › Marketplace** (ou HACS avant Home Assistant 2026.11), ou utilisez le bouton ci-dessus.
+1. Ouvrez **Paramètres › Marketplace** (appelé HACS avant la version 2026.11), ou utilisez le bouton ci-dessus.
 2. Cherchez **L'Hotellier Eau**, installez-la, puis redémarrez Home Assistant.
-
-Si l'intégration n'apparaît pas encore dans la recherche, ajoutez-la comme dépôt personnalisé : menu ⋮ › **Dépôts personnalisés**, adresse `https://github.com/Marlboro62/lhotellier-eau`, catégorie **Intégration**, puis reprenez l'étape 2.
 
 ## Configuration
 
